@@ -1,31 +1,25 @@
 # iPad Presenter
 
-<a href="docs/images/presenter.png"><img align="right" width="26%" src="docs/images/presenter.png" alt="Orbit on iPhone, with the current slide above a preview of the next slide and editable speaker notes"></a>
+An HTML slide presenter for iPad, designed for use with AirPlay.
 
-Present HTML slides from an iPad or iPhone. Preview the next slide and edit speaker notes without leaving the current one.
+On the iPad, the current slide sits alongside a preview of the next slide and editable speaker notes. When iPadOS provides a separate display, the [audience view](Ipad%20Presenter/Views/ExternalDisplayView.swift) shows just the current slide.
 
-**SwiftUI** · **iOS 17+** · [Example deck](Examples/Orbit.html) · [MIT license](LICENSE)
+[Example deck](Examples/Orbit.html) · [iPhone preview](docs/images/presenter.png) · [MIT license](LICENSE)
 
-## Run the demo
+### Try it with Orbit
 
-1. Open [IpadPresenter.xcodeproj](IpadPresenter.xcodeproj) in Xcode on macOS.
-2. Select the **IpadPresenter** scheme, choose an iPad or iPhone simulator and press **⌘R**.
-3. In the empty library, select **Open Example**.
+Open [IpadPresenter.xcodeproj](IpadPresenter.xcodeproj) in Xcode, select the **IpadPresenter** scheme and run it on an iPad simulator with **⌘R**. Choose **Open Example** in the empty library to start a three-slide talk about the Moon.
 
-The app opens **Orbit**, a three-slide talk about the Moon. Use the arrows to move between slides and watch the notes change with each one. The deck stays in the local library.
+For another deck, tap **+**. Import a single HTML file or select several files and arrange them in presentation order. The library is stored on the device.
 
-## Import a presentation
+### Present with AirPlay
 
-The **+** menu in the library offers two ways to import slides.
+Connect the iPad to an AirPlay display and check the audience screen before starting. If it mirrors the whole iPad, speaker notes will be visible too. Separate slide output over AirPlay still needs testing on hardware.
 
-- **Import Single File** opens a deck from one HTML file.
-- **Import Multiple Files** opens a list of files to arrange in presentation order.
+<details>
+<summary><strong>Writing slides and speaker notes</strong></summary>
 
-<br clear="right">
-
-## HTML format
-
-Use one lowercase `<section>` per slide. A `NOTES:` comment inside the section supplies the speaker notes for that slide.
+Each lowercase `<section>` starts a slide. A `NOTES:` comment inside it supplies the speaker notes.
 
 ```html
 <section>
@@ -39,21 +33,16 @@ Use one lowercase `<section>` per slide. A `NOTES:` comment inside the section s
 </section>
 ```
 
-The [importer](Ipad%20Presenter/Services/SlideDecoder.swift) splits the file at each opening `<section>` tag. Keep sections flat and slides self-contained. Relative paths to images and stylesheets may break after import.
+The [importer](Ipad%20Presenter/Services/SlideDecoder.swift) works best with self-contained slides. Avoid nested sections and relative asset paths. Notes stay in the HTML source when a file is shared.
 
-> [!NOTE]
-> Slides run in a web view and can execute scripts or load remote resources. Only import trusted files. Speaker notes remain in the HTML source when the file is shared.
+Only import trusted files. Slides run in a web view and can execute scripts or load remote resources.
 
-## Development
-
-Running on a physical device requires a signing team and a unique bundle identifier.
-
-The screenshot shows the iPhone simulator. Apple Pencil input and slide output on a separate display still need hardware testing.
+</details>
 
 <details>
-<summary><strong>Build for the simulator and run the smoke tests</strong></summary>
+<summary><strong>Building and testing</strong></summary>
 
-Run both commands from the repository root on macOS with Xcode installed.
+The SwiftUI app targets iPadOS and iOS 17 or later. A physical device requires a signing team and a unique bundle identifier. Both commands run from the project root on macOS with Xcode installed.
 
 ```sh
 xcodebuild -project IpadPresenter.xcodeproj -scheme IpadPresenter \
@@ -63,6 +52,6 @@ xcodebuild -project IpadPresenter.xcodeproj -scheme IpadPresenter \
 ./Tests/run.sh
 ```
 
-The [smoke tests](Tests/Smoke.swift) cover slide parsing, speaker notes, JSON round trips, navigation at the first and last slides, and the auto-advance toggle.
+The [smoke tests](Tests/Smoke.swift) cover HTML import, notes, JSON round trips, slide navigation and auto-advance. The demo has also been checked in the iPhone simulator. Apple Pencil input still needs testing on an iPad.
 
 </details>
