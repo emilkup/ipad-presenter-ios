@@ -4,15 +4,15 @@ An HTML slide presenter for iPad, designed for use with AirPlay.
 
 The presenter sees the current slide, a preview of the next slide and editable speaker notes. When iPadOS provides a separate display, the [audience view](Ipad%20Presenter/Views/ExternalDisplayView.swift) shows only the current slide.
 
-[![Orbit in landscape on the iPhone simulator, with the current slide on the left and the next slide and notes on the right](docs/images/landscape.png)](docs/images/landscape.png)
+[![Orbit on an 11-inch iPad Pro in landscape. The current slide is on the left, with the next slide and speaker notes on the right.](docs/images/landscape.png)](docs/images/landscape.png)
 
 <details>
-<summary>Library and presenter view in portrait · iPhone simulator</summary>
+<summary>Library and presenter view in portrait · 11-inch iPad Pro simulator</summary>
 
 <p align="center">
-  <a href="docs/images/library.png"><img src="docs/images/library.png" width="32%" alt="Presentation library showing the Orbit deck"></a>
+  <a href="docs/images/library.png"><img src="docs/images/library.png" width="46%" alt="Presentation library showing the Orbit deck"></a>
   &nbsp;
-  <a href="docs/images/presenter.png"><img src="docs/images/presenter.png" width="32%" alt="Portrait presenter view with slide navigation and editable notes"></a>
+  <a href="docs/images/presenter.png"><img src="docs/images/presenter.png" width="46%" alt="Orbit in portrait with a preview of the next slide and speaker notes"></a>
 </p>
 
 </details>
@@ -63,7 +63,7 @@ xcodebuild -project IpadPresenter.xcodeproj -scheme IpadPresenter \
 ./Tests/run.sh
 ```
 
-The [smoke tests](Tests/Smoke.swift) cover HTML import, notes, JSON round trips, slide navigation and auto-advance. The demo has also been checked in the iPhone simulator. Apple Pencil input still needs testing on an iPad.
+The [smoke tests](Tests/Smoke.swift) cover HTML import, notes, JSON round trips, slide navigation and auto-advance. The screenshots show the Orbit demo on an 11-inch iPad Pro (M5) simulator running iPadOS 27.2. Apple Pencil input still needs testing on a physical iPad.
 
 </details>
 
