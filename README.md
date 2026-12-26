@@ -2,13 +2,24 @@
 
 An HTML slide presenter for iPad, designed for use with AirPlay.
 
-On the iPad, the current slide sits alongside a preview of the next slide and editable speaker notes. When iPadOS provides a separate display, the [audience view](Ipad%20Presenter/Views/ExternalDisplayView.swift) shows just the current slide.
+The presenter sees the current slide, a preview of the next slide and editable speaker notes. When iPadOS provides a separate display, the [audience view](Ipad%20Presenter/Views/ExternalDisplayView.swift) shows only the current slide.
 
-[Example deck](Examples/Orbit.html) · [iPhone preview](docs/images/presenter.png) · [MIT license](LICENSE)
+[![Orbit in landscape on the iPhone simulator, with the current slide on the left and the next slide and notes on the right](docs/images/landscape.png)](docs/images/landscape.png)
+
+<details>
+<summary>Library and presenter view in portrait · iPhone simulator</summary>
+
+<p align="center">
+  <a href="docs/images/library.png"><img src="docs/images/library.png" width="32%" alt="Presentation library showing the Orbit deck"></a>
+  &nbsp;
+  <a href="docs/images/presenter.png"><img src="docs/images/presenter.png" width="32%" alt="Portrait presenter view with slide navigation and editable notes"></a>
+</p>
+
+</details>
 
 ### Try it with Orbit
 
-Open [IpadPresenter.xcodeproj](IpadPresenter.xcodeproj) in Xcode, select the **IpadPresenter** scheme and run it on an iPad simulator with **⌘R**. Choose **Open Example** in the empty library to start a three-slide talk about the Moon.
+Open [IpadPresenter.xcodeproj](IpadPresenter.xcodeproj) in Xcode, select the **IpadPresenter** scheme and run it on an iPad simulator with **⌘R**. Choose **Open Example** in the empty library to start a three-slide talk about the Moon. [View the HTML](Examples/Orbit.html)
 
 For another deck, tap **+**. Import a single HTML file or select several files and arrange them in presentation order. The library is stored on the device.
 
@@ -55,3 +66,5 @@ xcodebuild -project IpadPresenter.xcodeproj -scheme IpadPresenter \
 The [smoke tests](Tests/Smoke.swift) cover HTML import, notes, JSON round trips, slide navigation and auto-advance. The demo has also been checked in the iPhone simulator. Apple Pencil input still needs testing on an iPad.
 
 </details>
+
+[MIT license](LICENSE)
